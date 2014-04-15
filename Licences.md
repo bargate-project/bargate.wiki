@@ -10,3 +10,4 @@ This page keeps track of the licences of the code that Bargate has within it, us
 * jQuery - MIT (GPL Compatible) 
 * jQuery Visible Plugin - MIT-esque (GPL Compatible)
 * pycrypto - public domain (GPL Compatible)
+* Python - PSF LICENSE (GPL Compatible)
