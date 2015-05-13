@@ -58,4 +58,12 @@ The Kerberos domain name. If you use Active Directory this is the "domain name" 
 
 When using Kerberos authentication you need to set the "service principal" which usually is 'krbtgt/domain-name'. For example for soton.ac.uk the krb5 service is 'krbtgt/soton.ac.uk'. Future versions of Bargate will attempt to build this for you if KRB5_SERVICE is not set but KRB5_DOMAIN is.
 
+## SMB_WORKGROUP
+* **Required**: No
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'MSHOME'
 
+The legacy domain name or workgroup to use when authenticating to an SMB server.
+
+When connecting to a SMB/CIFS server you send the username, password and "workgroup" (which is today called the 'legacy domain name' when joined to Active Directory). This is often called the "NetBIOS domain name" as well. Set this parameter to your domain's "legacy" domain name. 
