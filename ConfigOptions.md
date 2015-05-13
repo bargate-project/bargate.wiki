@@ -67,3 +67,11 @@ When using Kerberos authentication you need to set the "service principal" which
 The legacy domain name or workgroup to use when authenticating to an SMB server.
 
 When connecting to a SMB/CIFS server you send the username, password and "workgroup" (which is today called the 'legacy domain name' when joined to Active Directory). This is often called the "NetBIOS domain name" as well. Set this parameter to your domain's "legacy" domain name. 
+
+## MAX_CONTENT_LENGTH
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 268435456 (256MB)
+
+This parameter sets the maximum file upload size in bytes. Since the config file is a Python file you can write "256 * 1024 * 1024" to set it to 256MB to make future changes easier. 
