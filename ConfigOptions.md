@@ -11,7 +11,7 @@ Set to True to enable verbose debug logging
 ## DEBUG_TOOLBAR
 * **Required**: No
 * **Expected value**: True or False
-* **Type**: Flask config option
+* **Type**: Bargate specific config option
 * **Default**: False
 
 Set to True to enable the Flask Debug Toolbar. **DO NOT USE THIS IN PRODUCTION.** This exposes SECRET_KEY and ENCRYPT_KEY which nobody but the system administrator should know (and not even then really). The Flask debug toolbar is documented here: https://flask-debugtoolbar.readthedocs.org/en/latest/
@@ -19,7 +19,25 @@ Set to True to enable the Flask Debug Toolbar. **DO NOT USE THIS IN PRODUCTION.*
 ## DEBUG_FULL_ERRORS
 * **Required**: No
 * **Expected value**: True or False
-* **Type**: Flask config option
+* **Type**: Bargate specific config option
 * **Default**: False
 
 When errors are generated from the SMB server most of the time Bargate redirects the user to the parent folder and shows a simplified error message, but this can hide the real error. To prevent this behaviour set DEBUG_FULL_ERRORS to True and all errors will print a full error stack trace. 
+
+## SECRET_KEY
+* **Required**: Yes
+* **Expected value**: Variable length quoted String
+* **Type**: Flask config option
+* **Default**: Empty string
+
+This is the key used to sign client-side cookies. This key must never be revealed to anybody. If you are using multiple Bargate instances behind a round-robin load balancer than this key must match on all instances so that either server will accept the client side cookie.
+
+The longer the key the better (like any password).
+
+## ENCRYPT_KEY
+* **Required**: Yes
+* **Expected value**: 32-character quoted String
+* **Type**: Bargate specific config option
+* **Default**: Empty string
+
+This is the key used to encrypt the user's password. This key is even more important than SECRET_KEY and must never be revealed to anybody. If you are using multiple Bargate instances behind a round-robin load balancer than this key must match on all instances so that either server will be able to decrypt the user's password for use on the SMB server. 
