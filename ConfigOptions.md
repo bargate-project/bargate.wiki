@@ -41,3 +41,21 @@ The longer the key the better (like any password).
 * **Default**: Empty string
 
 This is the key used to encrypt the user's password. This key is even more important than SECRET_KEY and must never be revealed to anybody. If you are using multiple Bargate instances behind a round-robin load balancer than this key must match on all instances so that either server will be able to decrypt the user's password for use on the SMB server. 
+
+## KRB5_DOMAIN
+* **Required**: No (Yes if using Kerberos authentication)
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'localhost.localdomain'
+
+The Kerberos domain name. If you use Active Directory this is the "domain name" of Active Directory. 
+
+## KRB5_SERVICE
+* **Required**: No (Yes if using Kerberos authentication)
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'krbtgt/localdomain'
+
+When using Kerberos authentication you need to set the "service principal" which usually is 'krbtgt/domain-name'. For example for soton.ac.uk the krb5 service is 'krbtgt/soton.ac.uk'. Future versions of Bargate will attempt to build this for you if KRB5_SERVICE is not set but KRB5_DOMAIN is.
+
+
