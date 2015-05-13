@@ -1,5 +1,8 @@
-| Option        | Required | Type  | Details |
+Bargate Config Options
+
+| Option        | Required | Type  | Details | |
 | ------------- |:--------:| -----:|--------:|
-| DEBUG         | No       | $1600 | b       |
-| col 2 is      | centered |   $12 | c       |
-| zebra stripes | are neat |    $1 | d       |
+| DEBUG         | No       | True/False | Set to True to enable verbose debug logging |
+| DEBUG_TOOLBAR | No       | True/False | Set to True to enable verbose debug logging |
+| DEBUG_FULL_ERRORS | No       | True/False | Set to True to enable verbose debug logging |
+
