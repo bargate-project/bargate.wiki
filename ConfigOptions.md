@@ -75,3 +75,50 @@ When connecting to a SMB/CIFS server you send the username, password and "workgr
 * **Default**: 268435456 (256MB)
 
 This parameter sets the maximum file upload size in bytes. Since the config file is a Python file you can write "256 * 1024 * 1024" to set it to 256MB to make future changes easier. 
+
+## BANNED_EXTENSIONS
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: set([
+"ade", "adp", "bat", "chm", "cmd", "com", "cpl", "exe",
+"hta", "ins", "isp", "jse", "lib", "mde", "msc", "msp",
+"mst", "pif", "scr", "sct", "shb", "sys", "vb", "vbe",
+"vbs", "vxd", "wsc", "wsf", "wsh"
+])
+
+This parameter sets the banned file extensions that Bargate should reject on file upload. This is intended to help prevent executable files being uploaded. If you want to disable this set the value to "set()". This feature exists just to help protect Windows users.
+
+LOG_FILE='/tmp/bargate.log'
+LOG_DIR='logs'
+LOG_FILE_MAX_SIZE=1 * 1024 * 1024
+LOG_FILE_MAX_FILES=10
+
+EMAIL_ALERTS=False
+ADMINS=['root']
+SMTP_SERVER='localhost'
+EMAIL_FROM='root'
+EMAIL_SUBJECT='Bargate Runtime Error'
+
+REDIS_ENABLED=True
+REDIS_HOST='localhost'
+REDIS_PORT=6379
+DISABLE_APP=True
+
+THEME_DEFAULT='lumen'
+PREFERRED_URL_SCHEME='https'
+PERMANENT_SESSION_LIFETIME=timedelta(days=7)
+SHARES_CONFIG='/data/fwa/shares.conf'
+SHARES_DEFAULT='personal'
+LOCAL_TEMPLATE_DIR=False
+APP_DISPLAY_NAME='Filestore Web Access'
+APP_DISPLAY_NAME_SHORT='FWA'
+LDAP_HOMEDIR=False
+LDAP_URI='ldaps://localhost.localdomain'
+LDAP_SEARCH_BASE=''
+LDAP_HOME_ATTRIBUTE='homeDirectory'
+LDAP_USER_ATTRIBUTE='sAMAccountName'
+LDAP_ANON_BIND=True
+LDAP_BIND_USER=''
+LDAP_BIND_PW=''
+LDAP_HOMEDIR_IS_UNC=True
