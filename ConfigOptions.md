@@ -89,10 +89,45 @@ This parameter sets the maximum file upload size in bytes. Since the config file
 
 This parameter sets the banned file extensions that Bargate should reject on file upload. This is intended to help prevent executable files being uploaded. If you want to disable this set the value to "set()". This feature exists just to help protect Windows users.
 
-LOG_FILE='/tmp/bargate.log'
-LOG_DIR='logs'
-LOG_FILE_MAX_SIZE=1 * 1024 * 1024
-LOG_FILE_MAX_FILES=10
+## FILE_LOG
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+Should bargate log information to files? This option exists in case you don't want to enable file logging.
+
+## LOG_DIR
+* **Required**: No 
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: '/tmp'
+
+The directory to store bargate logs in.
+
+## LOG_FILE
+* **Required**: No 
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'bargate.log'
+
+The file name of the log file that bargate should store logs in, combined with LOG_DIR to create a full path to the file.
+
+## LOG_FILE_MAX_SIZE
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 1048576 (1MB)
+
+The maximum size of the log file before bargate rotates the log file and creates a new one. Defaults to 1MB. Since the config file is a Python file you can write "1 * 1024 * 1024" to set it to 1MB to make future changes easier to write.
+
+## LOG_FILE_MAX_FILES
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 10
+
+The maximum size number of old rotated log files to keep. Files beyond this limit will be deleted as new logs are rotated.
 
 EMAIL_ALERTS=False
 ADMINS=['root']
