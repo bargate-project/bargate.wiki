@@ -213,15 +213,78 @@ What is the port of the Redis server. In almost all cases this should be left as
 
 ## App options
 
-DISABLE_APP=True
-THEME_DEFAULT='lumen'
-PREFERRED_URL_SCHEME='https'
-PERMANENT_SESSION_LIFETIME=timedelta(days=7)
-SHARES_CONFIG='/data/fwa/shares.conf'
-SHARES_DEFAULT='personal'
-LOCAL_TEMPLATE_DIR=False
-APP_DISPLAY_NAME='Filestore Web Access'
-APP_DISPLAY_NAME_SHORT='FWA'
+### DISABLE_APP
+* **Required**: Yes
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+This config option enables or disables Bargate.
+
+### THEME_DEFAULT
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'lumen'
+
+This name of the Bootswatch theme to use.
+
+### PREFERRED_URL_SCHEME
+* **Required**: No
+* **Expected value**: 'http' or 'https'
+* **Type**: Flask option
+* **Default**: 'https'
+
+The URL scheme that should be used for URL generation if no URL scheme is available. This defaults to https.
+
+### PERMANENT_SESSION_LIFETIME
+* **Required**: No
+* **Expected value**: 'http' or 'https'
+* **Type**: Flask option
+* **Default**: timedelta(days=7)
+
+The lifetime of a permanent session as as an integer representing seconds or as a Python datetime.timedelta object. 
+
+### SHARES_CONFIG
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: '/etc/bargate/shares.conf'
+
+The location of the SMB shares config file.
+
+### SHARES_DEFAULT
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'personal'
+
+The default SMB share to connect to when a user logs in.
+
+### LOCAL_TEMPLATE_DIR
+* **Required**: No
+* **Expected value**: False or a String
+* **Type**: Bargate specific config option
+* **Default**: False
+
+Bargate templates can be overridden per-installation. 
+
+### APP_DISPLAY_NAME
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'Filestore Web Access'
+
+The application wide display name. 
+
+### APP_DISPLAY_NAME_SHORT
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'Filestore Web Access'
+
+The shortened version of the  application wide display name. 
+
 
 ## LDAP
 
