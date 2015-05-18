@@ -286,14 +286,15 @@ The application wide display name.
 The shortened version of the  application wide display name. 
 
 
-## LDAP
-
-LDAP_HOMEDIR=False
+## LDAP Auth
 LDAP_URI='ldaps://localhost.localdomain'
 LDAP_SEARCH_BASE=''
-LDAP_HOME_ATTRIBUTE='homeDirectory'
 LDAP_USER_ATTRIBUTE='sAMAccountName'
 LDAP_ANON_BIND=True
 LDAP_BIND_USER=''
 LDAP_BIND_PW=''
+
+## LDAP Home directory support
+LDAP_HOMEDIR=False
+LDAP_HOME_ATTRIBUTE='homeDirectory'
 LDAP_HOMEDIR_IS_UNC=True
