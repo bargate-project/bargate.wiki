@@ -185,12 +185,35 @@ If e-mail alerts are enabled then who should they appear to be sent from.
 
 If e-mail alerts are enabled then what should the subject of the e-mail be
 
+## REDIS
 
-REDIS_ENABLED=True
-REDIS_HOST='localhost'
-REDIS_PORT=6379
+### REDIS_ENABLED
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+Should Redis be used for storing user preferences and data?
+
+### REDIS_HOST
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'localhost'
+
+What is the hostname of the Redis server. In almost all cases this should be 'localhost'.
+
+### REDIS_PORT
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 6379
+
+What is the port of the Redis server. In almost all cases this should be left as default.
+
+## App options
+
 DISABLE_APP=True
-
 THEME_DEFAULT='lumen'
 PREFERRED_URL_SCHEME='https'
 PERMANENT_SESSION_LIFETIME=timedelta(days=7)
@@ -199,6 +222,9 @@ SHARES_DEFAULT='personal'
 LOCAL_TEMPLATE_DIR=False
 APP_DISPLAY_NAME='Filestore Web Access'
 APP_DISPLAY_NAME_SHORT='FWA'
+
+## LDAP
+
 LDAP_HOMEDIR=False
 LDAP_URI='ldaps://localhost.localdomain'
 LDAP_SEARCH_BASE=''
