@@ -287,12 +287,54 @@ The shortened version of the  application wide display name.
 
 
 ## LDAP Auth
-LDAP_URI='ldaps://localhost.localdomain'
-LDAP_SEARCH_BASE=''
-LDAP_USER_ATTRIBUTE='sAMAccountName'
-LDAP_ANON_BIND=True
-LDAP_BIND_USER=''
-LDAP_BIND_PW=''
+
+### LDAP_URI
+* **Required**: No (Yes for LDAP support)
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'ldaps://localhost.localdomain'
+
+The LDAP server to connect to. This is a URI, so it should start with ldap:// or ldaps:// and can end in a port if required.
+
+### LDAP_SEARCH_BASE
+* **Required**: No (Yes for LDAP support)
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: ''
+
+The LDAP base OU where searches for users should take place.
+
+### LDAP_USER_ATTRIBUTE
+* **Required**: No 
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'sAMAccountName'
+
+The username attribute on each user object within the directory. 
+
+### LDAP_ANON_BIND
+* **Required**: No 
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+When searching for users in the LDAP server you need to bind to search. By default this option is set to True, which means Bargate will bind anonymously. If your LDAP server needs you to bind with a username/password set this to false and fill in LDAP_BIND_USER and LDAP_BIND_PW. 
+
+### LDAP_BIND_USER
+* **Required**: No 
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+The username to bind with if needed for searching.
+
+### LDAP_BIND_PW
+* **Required**: No 
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+The password to bind with if needed for searching.
 
 ## LDAP Home directory support
 LDAP_HOMEDIR=False
