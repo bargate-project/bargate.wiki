@@ -337,6 +337,28 @@ The username to bind with if needed for searching.
 The password to bind with if needed for searching.
 
 ## LDAP Home directory support
-LDAP_HOMEDIR=False
-LDAP_HOME_ATTRIBUTE='homeDirectory'
+
+### LDAP_HOMEDIR
+* **Required**: No 
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: False
+
+Should bargate try to lookup the user's 'home directory' from LDAP.
+
+### LDAP_HOME_ATTRIBUTE
+* **Required**: No 
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'homeDirectory'
 LDAP_HOMEDIR_IS_UNC=True
+
+What LDAP attribute holds the user's home directory.
+
+### LDAP_HOMEDIR_IS_UNC
+* **Required**: No 
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+By default Bargate assumes that the LDAP home dir attribute contains a non-standard UNC (Windows) path. Bargate converts the UNC path into a standards compliant URI instead. If your LDAP server stores the home directory attribute in the correct 'smb://server/share/folder' format then set this to False.
