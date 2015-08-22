@@ -24,8 +24,34 @@ display = <display_name>
 
 Sometimes you want to use the username of the user using the share as part of the SMB server path. Bargate supports this by dynamically at runtime replacing variables with the username or, if using LDAP home dir support, the home directory of the user. These variables are:
 
-* %USERNAME% - resolves to the username
-* %USER% - resolves to the username
-* %LDAP_HOMEDIR% - resolves to the LDAP home directory of the user, if present
+* `%USERNAME%` - resolves to the username
+* `%USER%` - resolves to the username
+* `%LDAP_HOMEDIR%` - resolves to the LDAP home directory of the user, if present
 
-See [ConfigOptions](./ConfigOptions#ldap-home-directory-support) for LDAP home directory support.
+See [ConfigOptions](./ConfigOptions#ldap-home-directory-support) for LDAP home directory support
+
+## Examples 
+
+```ini
+[webfiles]
+url = /webfiles
+path = smb://webfiles.soton.ac.uk/%USERNAME%/
+menu = home
+display = My Website
+```
+
+```ini
+[homedir]
+url = /home
+path = %LDAP_HOMEDIR%
+menu = homedir
+display = My Files
+```
+
+```ini
+[homedir]
+url = /home
+path = %LDAP_HOMEDIR%
+menu = homedir
+display = My Files
+```
