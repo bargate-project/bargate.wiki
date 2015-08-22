@@ -139,32 +139,6 @@ If e-mail alerts are enabled then who should they appear to be sent from.
 
 If e-mail alerts are enabled then what should the subject of the e-mail be
 
-## REDIS
-
-### REDIS_ENABLED
-* **Required**: No
-* **Expected value**: True or False
-* **Type**: Bargate specific config option
-* **Default**: True
-
-Should Redis be used for storing user preferences and data?
-
-### REDIS_HOST
-* **Required**: No
-* **Expected value**: String
-* **Type**: Bargate specific config option
-* **Default**: 'localhost'
-
-What is the hostname of the Redis server. In almost all cases this should be 'localhost'.
-
-### REDIS_PORT
-* **Required**: No
-* **Expected value**: Integer
-* **Type**: Bargate specific config option
-* **Default**: 6379
-
-What is the port of the Redis server. In almost all cases this should be left as default.
-
 ## App options
 
 ### DISABLE_APP
@@ -338,6 +312,32 @@ The Kerberos domain name. If you use Active Directory this is the "domain name" 
 **Do not use kerberos authentication due to CVE-2015-3206**
 
 When using Kerberos authentication you need to set the "service principal" which usually is 'krbtgt/domain-name'. For example for soton.ac.uk the krb5 service is 'krbtgt/soton.ac.uk'. Future versions of Bargate will attempt to build this for you if KRB5_SERVICE is not set but KRB5_DOMAIN is.
+
+## REDIS
+
+### REDIS_ENABLED
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+Should Redis be used for storing user preferences and data?
+
+### REDIS_HOST
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'localhost'
+
+What is the hostname of the Redis server. In almost all cases this should be 'localhost'.
+
+### REDIS_PORT
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 6379
+
+What is the port of the Redis server. In almost all cases this should be left as default.
 
 ## Debugging
 
