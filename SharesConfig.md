@@ -41,11 +41,11 @@ display = My Website
 ```
 
 ```ini
-[homedir]
-url = /home
-path = %LDAP_HOMEDIR%
-menu = homedir
-display = My Files
+[dfs]
+url = /dfs
+path = smb://soton.ac.uk/
+menu = dfsroot
+display = DFS Root
 ```
 
 ```ini
