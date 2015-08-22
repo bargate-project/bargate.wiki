@@ -14,7 +14,7 @@ Set to True to enable verbose debug logging
 * **Type**: Bargate specific config option
 * **Default**: False
 
-Set to True to enable the Flask Debug Toolbar. **DO NOT USE THIS IN PRODUCTION.** This exposes SECRET_KEY and ENCRYPT_KEY which nobody but the system administrator should know (and not even then really). The Flask debug toolbar is documented here: https://flask-debugtoolbar.readthedocs.org/en/latest/
+Set to True to enable the Flask Debug Toolbar. **DO NOT USE THIS IN PRODUCTION.** This exposes SECRET_KEY and ENCRYPT_KEY which should only be known by the application. The Flask debug toolbar is documented here: https://flask-debugtoolbar.readthedocs.org/en/latest/
 
 ### DEBUG_FULL_ERRORS
 * **Required**: No
