@@ -1,6 +1,6 @@
 # Bargate Config Options
 
-## Core options
+## Required options
 
 ### SECRET_KEY
 * **Required**: Yes
@@ -20,6 +20,16 @@ The longer the key the better (like any password).
 
 This is the key used to encrypt the user's password. This key is even more important than SECRET_KEY and must never be revealed to anybody. If you are using multiple Bargate instances behind a round-robin load balancer than this key must match on all instances so that either server will be able to decrypt the user's password for use on the SMB server. 
 
+### DISABLE_APP
+* **Required**: Yes
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+This config option enables or disables Bargate. This defaults to true to make sure a site-specific config file has been created.
+
+## Core config options
+
 ### SMB_WORKGROUP
 * **Required**: No
 * **Expected value**: Quoted string
@@ -30,29 +40,6 @@ The legacy domain name or workgroup to use when authenticating to an SMB server.
 
 When connecting to a SMB/CIFS server you send the username, password and "workgroup" (which is today called the 'legacy domain name' when joined to Active Directory). This is often called the "NetBIOS domain name" as well. Set this parameter to your domain's "legacy" domain name. 
 
-### MAX_CONTENT_LENGTH
-* **Required**: No
-* **Expected value**: Integer
-* **Type**: Bargate specific config option
-* **Default**: 268435456 (256MB)
-
-This parameter sets the maximum file upload size in bytes. Since the config file is a Python file you can write "256 * 1024 * 1024" to set it to 256MB to make future changes easier. 
-
-### BANNED_EXTENSIONS
-* **Required**: No
-* **Expected value**: Integer
-* **Type**: Bargate specific config option
-* **Default**: set([
-"ade", "adp", "bat", "chm", "cmd", "com", "cpl", "exe",
-"hta", "ins", "isp", "jse", "lib", "mde", "msc", "msp",
-"mst", "pif", "scr", "sct", "shb", "sys", "vb", "vbe",
-"vbs", "vxd", "wsc", "wsf", "wsh"
-])
-
-This parameter sets the banned file extensions that Bargate should reject on file upload. This is intended to help prevent executable files being uploaded. If you want to disable this set the value to "set()". This feature exists just to help protect Windows users.
-
-
-
 ### AUTH_TYPE
 * **Required**: No
 * **Expected value**: "LDAP" or "Kerberos"
@@ -60,16 +47,6 @@ This parameter sets the banned file extensions that Bargate should reject on fil
 * **Default**: "LDAP"
 
 This option determines how to authenticate users. Kerberos is not currently recommended due to a lack of KDC verification in Apple's pyKerberos. 
-
-## App options
-
-### DISABLE_APP
-* **Required**: Yes
-* **Expected value**: True or False
-* **Type**: Bargate specific config option
-* **Default**: True
-
-This config option enables or disables Bargate.
 
 ### THEME_DEFAULT
 * **Required**: No
@@ -134,6 +111,30 @@ The application wide display name.
 * **Default**: 'Filestore Web Access'
 
 The shortened version of the  application wide display name. 
+
+## File uploads
+
+### MAX_CONTENT_LENGTH
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 268435456 (256MB)
+
+This parameter sets the maximum file upload size in bytes. Since the config file is a Python file you can write "256 * 1024 * 1024" to set it to 256MB to make future changes easier. 
+
+### BANNED_EXTENSIONS
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: set([
+"ade", "adp", "bat", "chm", "cmd", "com", "cpl", "exe",
+"hta", "ins", "isp", "jse", "lib", "mde", "msc", "msp",
+"mst", "pif", "scr", "sct", "shb", "sys", "vb", "vbe",
+"vbs", "vxd", "wsc", "wsf", "wsh"
+])
+
+This parameter sets the banned file extensions that Bargate should reject on file upload. This is intended to help prevent executable files being uploaded. If you want to disable this set the value to "set()". This feature exists just to help protect Windows users.
+
 
 
 ## LDAP Auth
