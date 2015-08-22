@@ -112,6 +112,14 @@ The application wide display name.
 
 The shortened version of the  application wide display name. 
 
+### LOGIN_IMAGE_RANDOM_MAX
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 17
+
+The default login page (which you don't have to use) sets a background image from a pool of images based on a random number. This option sets the upper bounds on that random number.
+
 ## File uploads
 
 ### MAX_CONTENT_LENGTH
