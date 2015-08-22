@@ -5,9 +5,15 @@ Bargate should be configured with a series of server and share combinations to p
 The shares config file uses the INI format (specifically, Python's [ConfigParser format](https://docs.python.org/2/library/configparser.html)). The file is broken up into sections, each section representing an SMB share. The syntax for each section is as follows:
 
 ```ini
-[personal]
-url = /personal
-path = smb://filestore.soton.ac.uk/Users/%USERNAME%/
-menu = home
-display = Home
+[section_name]
+url = /<url_name>
+path = smb://server.domain.tld/share/
+menu = <menu_name>
+display = <display_name>
 ```
+
+* `[section_name]` must be a unique name for this smb share, however it is never displayed to the end user. 
+* `url` is the url displayed or entered by the user to access this share, e.g. /yournamehere
+* `path` is the SMB URI of the share on the remote server to connect to
+* `menu` is the name of the menu which should be marked as active when the share is being browsed by the user
+* `display` is what bargate will display as the name of the share 
