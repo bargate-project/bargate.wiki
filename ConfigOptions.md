@@ -1,6 +1,18 @@
-[baz](./ConfigOptions#file-uploads)
-
 # Bargate Config Options
+
+## Contents
+
+* [Required options](./ConfigOptions#require-options)
+* [Core options](./ConfigOptions#core-options)
+* [File uploads](./ConfigOptions#file-uploads)
+* [LDAP Authentication](./ConfigOptions#ldap-auth)
+* [LDAP Home Directories](./ConfigOptions#ldap-home-directory-support)
+* [Kerberos Authentication](./ConfigOptions#kerberos-authentication)
+* [Logging](./ConfigOptions#logging)
+* [E-Mail Alerts](./ConfigOptions#e-mail-alerts)
+* [Redis](./ConfigOptions#redis)
+* [Debugging](./ConfigOptions#debugging)
+
 
 ## Required options
 
@@ -30,7 +42,7 @@ This is the key used to encrypt the user's password. This key is even more impor
 
 This config option enables or disables Bargate. This defaults to true to make sure a site-specific config file has been created.
 
-## Core config options
+## Core options
 
 ### SMB_WORKGROUP
 * **Required**: No
