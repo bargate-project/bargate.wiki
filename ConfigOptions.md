@@ -1,28 +1,6 @@
 # Bargate Config Options
 
-### DEBUG
-* **Required**: No
-* **Expected value**: True or False
-* **Type**: Flask config option
-* **Default**: False
-
-Set to True to enable verbose debug logging 
-
-### DEBUG_TOOLBAR
-* **Required**: No
-* **Expected value**: True or False
-* **Type**: Bargate specific config option
-* **Default**: False
-
-Set to True to enable the Flask Debug Toolbar. **DO NOT USE THIS IN PRODUCTION.** This exposes SECRET_KEY and ENCRYPT_KEY which should only be known by the application. The Flask debug toolbar is documented here: https://flask-debugtoolbar.readthedocs.org/en/latest/
-
-### DEBUG_FULL_ERRORS
-* **Required**: No
-* **Expected value**: True or False
-* **Type**: Bargate specific config option
-* **Default**: False
-
-When errors are generated from the SMB server most of the time Bargate redirects the user to the parent folder and shows a simplified error message, but this can hide the real error. To prevent this behaviour set DEBUG_FULL_ERRORS to True and all errors will print a full error stack trace. 
+## Core options
 
 ### SECRET_KEY
 * **Required**: Yes
@@ -41,26 +19,6 @@ The longer the key the better (like any password).
 * **Default**: Empty string
 
 This is the key used to encrypt the user's password. This key is even more important than SECRET_KEY and must never be revealed to anybody. If you are using multiple Bargate instances behind a round-robin load balancer than this key must match on all instances so that either server will be able to decrypt the user's password for use on the SMB server. 
-
-### KRB5_DOMAIN
-* **Required**: No (Yes if using Kerberos authentication)
-* **Expected value**: Quoted string
-* **Type**: Bargate specific config option
-* **Default**: 'localhost.localdomain'
-
-The Kerberos domain name. If you use Active Directory this is the "domain name" of Active Directory. 
-
-**Do not use kerberos authentication due to CVE-2015-3206**
-
-### KRB5_SERVICE
-* **Required**: No (Yes if using Kerberos authentication)
-* **Expected value**: Quoted string
-* **Type**: Bargate specific config option
-* **Default**: 'krbtgt/localdomain'
-
-**Do not use kerberos authentication due to CVE-2015-3206**
-
-When using Kerberos authentication you need to set the "service principal" which usually is 'krbtgt/domain-name'. For example for soton.ac.uk the krb5 service is 'krbtgt/soton.ac.uk'. Future versions of Bargate will attempt to build this for you if KRB5_SERVICE is not set but KRB5_DOMAIN is.
 
 ### SMB_WORKGROUP
 * **Required**: No
@@ -358,3 +316,51 @@ What LDAP attribute holds the user's home directory.
 * **Default**: True
 
 By default Bargate assumes that the LDAP home dir attribute contains a non-standard UNC (Windows) path. Bargate converts the UNC path into a standards compliant URI instead. If your LDAP server stores the home directory attribute in the correct 'smb://server/share/folder' format then set this to False.
+
+## Kerberos authentication
+
+### KRB5_DOMAIN
+* **Required**: No (Yes if using Kerberos authentication)
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'localhost.localdomain'
+
+The Kerberos domain name. If you use Active Directory this is the "domain name" of Active Directory. 
+
+**Do not use kerberos authentication due to CVE-2015-3206**
+
+### KRB5_SERVICE
+* **Required**: No (Yes if using Kerberos authentication)
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'krbtgt/localdomain'
+
+**Do not use kerberos authentication due to CVE-2015-3206**
+
+When using Kerberos authentication you need to set the "service principal" which usually is 'krbtgt/domain-name'. For example for soton.ac.uk the krb5 service is 'krbtgt/soton.ac.uk'. Future versions of Bargate will attempt to build this for you if KRB5_SERVICE is not set but KRB5_DOMAIN is.
+
+## Debugging
+
+### DEBUG
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Flask config option
+* **Default**: False
+
+Set to True to enable verbose debug logging 
+
+### DEBUG_TOOLBAR
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: False
+
+Set to True to enable the Flask Debug Toolbar. **DO NOT USE THIS IN PRODUCTION.** This exposes SECRET_KEY and ENCRYPT_KEY which should only be known by the application. The Flask debug toolbar is documented here: https://flask-debugtoolbar.readthedocs.org/en/latest/
+
+### DEBUG_FULL_ERRORS
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: False
+
+When errors are generated from the SMB server most of the time Bargate redirects the user to the parent folder and shows a simplified error message, but this can hide the real error. To prevent this behaviour set DEBUG_FULL_ERRORS to True and all errors will print a full error stack trace. 
