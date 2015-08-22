@@ -133,14 +133,6 @@ The maximum size of the log file before bargate rotates the log file and creates
 
 The maximum size number of old rotated log files to keep. Files beyond this limit will be deleted as new logs are rotated.
 
-### LOG_FILE_MAX_FILES
-* **Required**: No
-* **Expected value**: Integer
-* **Type**: Bargate specific config option
-* **Default**: 10
-
-The maximum size number of old rotated log files to keep. Files beyond this limit will be deleted as new logs are rotated.
-
 ### AUTH_TYPE
 * **Required**: No
 * **Expected value**: "LDAP" or "Kerberos"
