@@ -51,45 +51,7 @@ This parameter sets the maximum file upload size in bytes. Since the config file
 
 This parameter sets the banned file extensions that Bargate should reject on file upload. This is intended to help prevent executable files being uploaded. If you want to disable this set the value to "set()". This feature exists just to help protect Windows users.
 
-### FILE_LOG
-* **Required**: No
-* **Expected value**: True or False
-* **Type**: Bargate specific config option
-* **Default**: True
 
-Should bargate log information to files? This option exists in case you don't want to enable file logging.
-
-### LOG_DIR
-* **Required**: No 
-* **Expected value**: Quoted string
-* **Type**: Bargate specific config option
-* **Default**: '/tmp'
-
-The directory to store bargate logs in.
-
-### LOG_FILE
-* **Required**: No 
-* **Expected value**: Quoted string
-* **Type**: Bargate specific config option
-* **Default**: 'bargate.log'
-
-The file name of the log file that bargate should store logs in, combined with LOG_DIR to create a full path to the file.
-
-### LOG_FILE_MAX_SIZE
-* **Required**: No
-* **Expected value**: Integer
-* **Type**: Bargate specific config option
-* **Default**: 1048576 (1MB)
-
-The maximum size of the log file before bargate rotates the log file and creates a new one. Defaults to 1MB. Since the config file is a Python file you can write "1 * 1024 * 1024" to set it to 1MB to make future changes easier to write.
-
-### LOG_FILE_MAX_FILES
-* **Required**: No
-* **Expected value**: Integer
-* **Type**: Bargate specific config option
-* **Default**: 10
-
-The maximum size number of old rotated log files to keep. Files beyond this limit will be deleted as new logs are rotated.
 
 ### AUTH_TYPE
 * **Required**: No
@@ -98,46 +60,6 @@ The maximum size number of old rotated log files to keep. Files beyond this limi
 * **Default**: "LDAP"
 
 This option determines how to authenticate users. Kerberos is not currently recommended due to a lack of KDC verification in Apple's pyKerberos. 
-
-### EMAIL_ALERTS
-* **Required**: No
-* **Expected value**: True or False
-* **Type**: Bargate specific config option
-* **Default**: False
-
-Enable or disable e-mail alerts when severe/critical errors are encountered. 
-
-### ADMINS
-* **Required**: No
-* **Expected value**: List of strings
-* **Type**: Bargate specific config option
-* **Default**: ['root']
-
-A list of e-mail addresses to send e-mail alerts to if enabled.
-
-### SMTP_SERVER
-* **Required**: No
-* **Expected value**: Strings
-* **Type**: Bargate specific config option
-* **Default**: localhost
-
-The SMTP server to send e-mails via. 
-
-### EMAIL_FROM
-* **Required**: No
-* **Expected value**: String
-* **Type**: Bargate specific config option
-* **Default**: root
-
-If e-mail alerts are enabled then who should they appear to be sent from.
-
-### EMAIL_SUBJECT
-* **Required**: No
-* **Expected value**: String
-* **Type**: Bargate specific config option
-* **Default**: 'Bargate Runtime Error'
-
-If e-mail alerts are enabled then what should the subject of the e-mail be
 
 ## App options
 
@@ -312,6 +234,90 @@ The Kerberos domain name. If you use Active Directory this is the "domain name" 
 **Do not use kerberos authentication due to CVE-2015-3206**
 
 When using Kerberos authentication you need to set the "service principal" which usually is 'krbtgt/domain-name'. For example for soton.ac.uk the krb5 service is 'krbtgt/soton.ac.uk'. Future versions of Bargate will attempt to build this for you if KRB5_SERVICE is not set but KRB5_DOMAIN is.
+
+## Logging
+
+### FILE_LOG
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+Should bargate log information to files? This option exists in case you don't want to enable file logging.
+
+### LOG_DIR
+* **Required**: No 
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: '/tmp'
+
+The directory to store bargate logs in.
+
+### LOG_FILE
+* **Required**: No 
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'bargate.log'
+
+The file name of the log file that bargate should store logs in, combined with LOG_DIR to create a full path to the file.
+
+### LOG_FILE_MAX_SIZE
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 1048576 (1MB)
+
+The maximum size of the log file before bargate rotates the log file and creates a new one. Defaults to 1MB. Since the config file is a Python file you can write "1 * 1024 * 1024" to set it to 1MB to make future changes easier to write.
+
+### LOG_FILE_MAX_FILES
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 10
+
+The maximum size number of old rotated log files to keep. Files beyond this limit will be deleted as new logs are rotated.
+
+## E-mail alerts
+
+### EMAIL_ALERTS
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: False
+
+Enable or disable e-mail alerts when severe/critical errors are encountered. 
+
+### ADMINS
+* **Required**: No
+* **Expected value**: List of strings
+* **Type**: Bargate specific config option
+* **Default**: ['root']
+
+A list of e-mail addresses to send e-mail alerts to if enabled.
+
+### SMTP_SERVER
+* **Required**: No
+* **Expected value**: Strings
+* **Type**: Bargate specific config option
+* **Default**: localhost
+
+The SMTP server to send e-mails via. 
+
+### EMAIL_FROM
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: root
+
+If e-mail alerts are enabled then who should they appear to be sent from.
+
+### EMAIL_SUBJECT
+* **Required**: No
+* **Expected value**: String
+* **Type**: Bargate specific config option
+* **Default**: 'Bargate Runtime Error'
+
+If e-mail alerts are enabled then what should the subject of the e-mail be
 
 ## REDIS
 
