@@ -224,7 +224,6 @@ Should bargate try to lookup the user's 'home directory' from LDAP.
 * **Expected value**: String
 * **Type**: Bargate specific config option
 * **Default**: 'homeDirectory'
-LDAP_HOMEDIR_IS_UNC=True
 
 What LDAP attribute holds the user's home directory.
 
