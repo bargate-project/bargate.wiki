@@ -1,3 +1,5 @@
+[baz](./ConfigOptions#file-uploads)
+
 # Bargate Config Options
 
 ## Required options
