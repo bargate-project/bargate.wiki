@@ -78,6 +78,14 @@ This name of the Bootswatch theme to use.
 
 The URL scheme that should be used for URL generation if no URL scheme is available. This defaults to https.
 
+### REMEMBER_ME_ENABLED
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate option
+* **Default**: True
+
+If enabled then users can choose the "Keep me logged in" option at logon time and the session is set to be 'permanent', as defined by the permanent session lifetime option (See below). Disabling this significantly improves security since it reduces the likelihood an attack can steal passwords from the end user's browser (although if this did happen they are still encrypted with AES).
+
 ### PERMANENT_SESSION_LIFETIME
 * **Required**: No
 * **Expected value**: 'http' or 'https'
