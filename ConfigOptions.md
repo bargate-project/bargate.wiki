@@ -8,6 +8,7 @@
 * [LDAP Authentication](./ConfigOptions#ldap-auth)
 * [LDAP Home Directories](./ConfigOptions#ldap-home-directory-support)
 * [Kerberos Authentication](./ConfigOptions#kerberos-authentication)
+* [SMB Authentication](./ConfigOptions#smb-authentication)
 * [Two factor authentication](./ConfigOptions#Two-factor-authentication)
 * [Logging](./ConfigOptions#logging)
 * [E-Mail Alerts](./ConfigOptions#e-mail-alerts)
@@ -252,7 +253,7 @@ By default Bargate assumes that the LDAP home dir attribute contains a non-stand
 * **Type**: Bargate specific config option
 * **Default**: 'localhost.localdomain'
 
-The Kerberos domain name. If you use Active Directory this is the "domain name" of Active Directory. 
+The Kerberos domain name. If you use Active Directory this is the "domain name" of Active Directory, not the NT domain name.
 
 **Do not use kerberos authentication due to CVE-2015-3206**
 
@@ -265,6 +266,18 @@ The Kerberos domain name. If you use Active Directory this is the "domain name" 
 **Do not use kerberos authentication due to CVE-2015-3206**
 
 When using Kerberos authentication you need to set the "service principal" which usually is 'krbtgt/domain-name'. For example for soton.ac.uk the krb5 service is 'krbtgt/soton.ac.uk'. Future versions of Bargate will attempt to build this for you if KRB5_SERVICE is not set but KRB5_DOMAIN is.
+
+## SMB authentication
+
+### SMB_AUTH_URI
+* **Required**: No (Yes if using SMB authentication)
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'smb://yourdomain.tld/NETLOGON/'
+
+SMB authentication works by connecting to an SMB URI (address) and attempting to list the contents of a share. Thus this option should be the address of an SMB server and share which you must authenticate to access. Usually this can be something like 'smb://server.domain/NETLOGON' or whatever share you want to use. When setting this up please make sure to test that invalid usernames and passwords are not accepted by the back end server. 
+
+This feature is EXPERIMENTAL and has not received extensive testing. It is designed for environments where LDAP and Kerberos are not available but the SMB server is.
 
 ## Two factor authentication
 
