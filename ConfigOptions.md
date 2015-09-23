@@ -8,6 +8,7 @@
 * [LDAP Authentication](./ConfigOptions#ldap-auth)
 * [LDAP Home Directories](./ConfigOptions#ldap-home-directory-support)
 * [Kerberos Authentication](./ConfigOptions#kerberos-authentication)
+* [Two factor authentication](./ConfigOptions#Two-factor-authentication)
 * [Logging](./ConfigOptions#logging)
 * [E-Mail Alerts](./ConfigOptions#e-mail-alerts)
 * [Redis](./ConfigOptions#redis)
@@ -264,6 +265,24 @@ The Kerberos domain name. If you use Active Directory this is the "domain name" 
 **Do not use kerberos authentication due to CVE-2015-3206**
 
 When using Kerberos authentication you need to set the "service principal" which usually is 'krbtgt/domain-name'. For example for soton.ac.uk the krb5 service is 'krbtgt/soton.ac.uk'. Future versions of Bargate will attempt to build this for you if KRB5_SERVICE is not set but KRB5_DOMAIN is.
+
+## Two factor authentication
+
+### TOTP_ENABLED
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: False
+
+This option enables or disables TOTP (time based one time password) support. This implements RFC6238 two factor authentication. TOTP support requires REDIS to be enabled.
+
+### TOTP_IDENT
+* **Required**: No
+* **Expected value**: Quoted string
+* **Type**: Bargate specific config option
+* **Default**: 'bargate'
+
+When using two factor authentication the application generates TOTP URLs to give to the end user. Within this URL is an 'identity' which is usually shown within the authenticator smartphone application to enable the user to identify what that entry is for. This configuration option determines what the ident is. You can safely change this ident at any time since it is only used for the initial set up.
 
 ## Logging
 
