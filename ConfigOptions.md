@@ -149,6 +149,7 @@ The default login page (which you don't have to use) sets a background image fro
 * **Expected value**: True or False
 * **Type**: Bargate specific config option
 * **Default**: True
+* **Since**: 1.3.3
 
 Whether to enable image previews when users click entries in a directory listing
 
@@ -157,6 +158,7 @@ Whether to enable image previews when users click entries in a directory listing
 * **Expected value**: Integer
 * **Type**: Bargate specific config option
 * **Default**: 30*1024*1024
+* **Since**: 1.3.3
 
 The maximum file size, in bytes, of image files that will be previewed
 
