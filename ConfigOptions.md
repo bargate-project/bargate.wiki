@@ -144,6 +144,22 @@ The shortened version of the  application wide display name.
 
 The default login page (which you don't have to use) sets a background image from a pool of images based on a random number. This option sets the upper bounds on that random number.
 
+### IMAGE_PREVIEW
+* **Required**: No
+* **Expected value**: True or False
+* **Type**: Bargate specific config option
+* **Default**: True
+
+Whether to enable image previews when users click entries in a directory listing
+
+### IMAGE_PREVIEW_MAX_SIZE
+* **Required**: No
+* **Expected value**: Integer
+* **Type**: Bargate specific config option
+* **Default**: 30*1024*1024
+
+The maximum file size, in bytes, of image files that will be previewed
+
 ## File uploads
 
 ### MAX_CONTENT_LENGTH
